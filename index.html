@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Launch Tiering & ROI Engine</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1f23; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e4e8; }
+        h1 { color: #0366d6; margin-top: 0; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #f0f0f0; border-radius: 8px; }
+        .tier-card { padding: 15px; border-radius: 6px; margin-top: 10px; font-weight: bold; text-align: center; display: none; }
+        .tier1 { background: #ffdce0; color: #af191e; border: 1px solid #ff8593; }
+        .tier2 { background: #fff5b1; color: #735c0f; border: 1px solid #ffe066; }
+        .tier3 { background: #dcffe4; color: #116329; border: 1px solid #84e899; }
+        label { display: block; margin: 15px 0 5px; font-weight: 600; font-size: 0.9em; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #d1d5da; border-radius: 6px; box-sizing: border-box; }
+        button { background-color: #0366d6; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; width: 100%; margin-top: 20px; }
+        button:hover { background-color: #0255b3; }
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .result-item { background: #f6f8fa; padding: 15px; border-radius: 6px; border-left: 4px solid #0366d6; }
+        .result-item small { color: #586069; display: block; margin-bottom: 5px; }
+        .result-item span { font-size: 1.3em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Launch Tiering & ROI Engine</h1>
+    <p>Strategic framework for founders to prioritize features and forecast return on effort.</p>
+
+    <div class="section">
+        <h3>Step 1: Determine Launch Tier</h3>
+        <label>How groundbreaking is this AI feature?</label>
+        <select id="impact">
+            <option value="3">New Model Architecture / Fundamental Shift</option>
+            <option value="2">New Agentic Workflow / Core Feature</option>
+            <option value="1">Small Improvement / Speed / UI Polish</option>
+        </select>
+
+        <label>Target Audience Reach</label>
+        <select id="reach">
+            <option value="3">Entire Market (New & Existing)</option>
+            <option value="2">Existing Users Only</option>
+            <option value="1">Beta Group / Specific Niche</option>
+        </select>
+
+        <div id="tierResult" class="tier-card"></div>
+    </div>
+
+    <div class="section">
+        <h3>Step 2: Forecast Launch ROI</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <label>Total Addressable Audience</label>
+                <input type="number" id="audience" value="500000">
+                
+                <label>Conversion to Active (%)</label>
+                <input type="number" id="convRate" value="12">
+                
+                <label>Avg. Annual Revenue per User ($)</label>
+                <input type="number" id="arpu" value="180">
+            </div>
+            <div>
+                <label>Team/Design Costs ($)</label>
+                <input type="number" id="teamCost" value="25000">
+                
+                <label>Marketing/Ads Budget ($)</label>
+                <input type="number" id="adCost" value="25000">
+                
+                <label>Paid Upgrade Rate from Active (%)</label>
+                <input type="number" id="upgradeRate" value="2">
+            </div>
+        </div>
+
+        <button onclick="calculateAll()">Calculate Launch Strategy</button>
+    </div>
+
+    <div id="results" style="display:none;">
+        <h3>Launch Forecast & Manifest</h3>
+        <div class="results-grid">
+            <div class="result-item"><small>Est. New Paid Users</small><span id="resUsers">0</span></div>
+            <div class="result-item"><small>Forecasted Annual Revenue (ARR)</small><span id="resARR">$0</span></div>
+            <div class="result-item"><small>Total Launch Cost</small><span id="resCost">$0</span></div>
+            <div class="result-item" style="border-left-color: #28a745;"><small>Year 1 ROI</small><span id="resROI">0x</span></div>
+        </div>
+        <div id="manifest" style="margin-top:20px; padding:15px; background:#fffbdd; border: 1px solid #ffeeba; border-radius:6px;">
+            <strong>Launch Manifest:</strong> <span id="manifestText"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateAll() {
+        // 1. Tiering Logic
+        const impact = parseInt(document.getElementById('impact').value);
+        const reach = parseInt(document.getElementById('reach').value);
+        const score = impact + reach;
+        const tierDiv = document.getElementById('tierResult');
+        let tier = "";
+        let manifest = "";
+
+        if (score >= 5) {
+            tier = "TIER 1: Strategic Market Launch";
+            tierDiv.className = "tier-card tier1";
+            manifest = "High Effort: Product Hunt, Press Release, Video Keynote, Paid Meta/LinkedIn Ads.";
+        } else if (score >= 3) {
+            tier = "TIER 2: Core Growth Launch";
+            tierDiv.className = "tier-card tier2";
+            manifest = "Medium Effort: Email Newsletter, In-app Onboarding Tour, Blog Post, Twitter/X Thread.";
+        } else {
+            tier = "TIER 3: Maintenance/Retention Launch";
+            tierDiv.className = "tier-card tier3";
+            manifest = "Low Effort: Product Changelog, Documentation Update, Help Center Article.";
+        }
+        
+        tierDiv.innerText = tier;
+        tierDiv.style.display = "block";
+        document.getElementById('manifestText').innerText = manifest;
+
+        // 2. ROI Calculation
+        const audience = parseFloat(document.getElementById('audience').value);
+        const convRate = parseFloat(document.getElementById('convRate').value) / 100;
+        const upgradeRate = parseFloat(document.getElementById('upgradeRate').value) / 100;
+        const arpu = parseFloat(document.getElementById('arpu').value);
+        const costs = parseFloat(document.getElementById('teamCost').value) + parseFloat(document.getElementById('adCost').value);
+
+        const activeUsers = audience * convRate;
+        const paidUsers = activeUsers * upgradeRate;
+        const arr = paidUsers * arpu;
+        const roi = (arr * 0.8) / costs; // Using 80% contribution margin
+
+        // 3. Update UI
+        document.getElementById('results').style.display = "block";
+        document.getElementById('resUsers').innerText = Math.round(paidUsers).toLocaleString();
+        document.getElementById('resARR').innerText = "$" + Math.round(arr).toLocaleString();
+        document.getElementById('resCost').innerText = "$" + costs.toLocaleString();
+        document.getElementById('resROI').innerText = roi.toFixed(1) + "x";
+    }
+</script>
+
+</body>
+</html>
